@@ -1,0 +1,152 @@
+/* Spinspell: warm paper-and-amber look, big readable letters, no images. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: #17130c;
+  color: #f5ead2;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  flex-direction: column;
+}
+button { font-family: inherit; cursor: pointer; }
+kbd {
+  font-family: inherit; font-size: 0.8em;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px; padding: 1px 6px;
+}
+
+/* ---- header ---- */
+.hud {
+  display: flex; align-items: center; gap: 24px;
+  padding: 12px 28px;
+  background: #241c10;
+  border-bottom: 2px solid #4a3a1c;
+}
+.brand { font-size: 30px; font-weight: bold; letter-spacing: 2px; color: #f5ead2; }
+.brand span { color: #ffb340; }
+.hud-mid { flex: 1; max-width: 560px; margin: 0 auto; }
+.hud-label { font-size: 15px; letter-spacing: 1px; color: #d8c9a3; }
+.hud-label b { color: #fff; font-size: 20px; margin-left: 4px; }
+.target-bar {
+  height: 10px; margin-top: 5px;
+  background: #3a2f1a; border-radius: 5px; overflow: hidden;
+}
+#target-fill { height: 100%; width: 0%; background: #ffb340; border-radius: 5px; }
+.hud-right { display: flex; gap: 28px; }
+#time.low { color: #ff6b5e; }
+
+/* ---- layout ---- */
+main {
+  flex: 1; display: flex; gap: 32px;
+  padding: 18px 28px; min-height: 0;
+}
+.wheel-side { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+#catcher {
+  font-size: 15px; font-weight: bold; letter-spacing: 2px; color: #ffb340;
+  margin-bottom: 4px; text-align: center;
+}
+#catcher .arrow { font-size: 20px; }
+#wheel {
+  position: relative; width: 520px; height: 520px; flex: none;
+  border: 3px solid #4a3a1c; border-radius: 50%;
+  background: radial-gradient(circle, #221a0e 0%, #17130c 70%);
+}
+.wheel-note { font-size: 15px; color: #d8c9a3; margin: 10px 0 0; text-align: center; }
+
+.tile {
+  position: absolute; left: 0; top: 0;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #f5ead2; color: #241c10;
+  font-size: 32px; font-weight: bold;
+  box-shadow: 0 3px 0 rgba(0,0,0,.45);
+  transition: box-shadow .12s, background .12s;
+}
+.tile.hot { background: #ffd76a; color: #5a3d00; }
+.tile.at-catcher {
+  box-shadow: 0 0 0 4px #ffb340, 0 0 22px #ffb340;
+  transform-origin: center;
+}
+
+/* ---- right panel ---- */
+.panel { width: 420px; flex: none; display: flex; flex-direction: column; }
+.tray-head {
+  display: flex; justify-content: space-between;
+  font-size: 15px; letter-spacing: 2px; color: #d8c9a3; margin-bottom: 8px;
+}
+#tray { display: flex; gap: 6px; margin-bottom: 14px; }
+.tray-tile {
+  width: 46px; height: 46px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f5ead2; color: #241c10;
+  font-size: 26px; font-weight: bold; cursor: pointer;
+}
+.tray-tile.hot { background: #ffd76a; color: #5a3d00; }
+.tray-tile.empty { background: transparent; border: 2px dashed #4a3a1c; cursor: default; }
+
+.buttons { display: flex; gap: 10px; margin-bottom: 12px; }
+.buttons button {
+  flex: 1; padding: 13px 6px; font-size: 17px; font-weight: bold;
+  color: #f5ead2; background: #3a2f1a;
+  border: 2px solid #6b5527; border-radius: 10px;
+}
+.buttons button:hover { background: #4a3d20; }
+.buttons button.primary { background: #b97f10; border-color: #ffb340; color: #fff8e6; }
+.buttons button.primary:hover { background: #d19418; }
+
+.message { font-size: 17px; min-height: 46px; margin: 0 0 6px; line-height: 1.35; }
+.message.good { color: #8fe388; }
+.message.bad { color: #ff9a8a; }
+.message.info { color: #f5ead2; }
+.chain-hint { font-size: 15px; color: #ffb340; margin: 0 0 14px; min-height: 20px; }
+
+.panel h2 { font-size: 15px; letter-spacing: 2px; color: #d8c9a3; margin: 0 0 6px; }
+#found-list { list-style: none; margin: 0 0 10px; padding: 0; }
+#found-list li {
+  display: flex; justify-content: space-between;
+  font-size: 18px; padding: 5px 2px;
+  border-bottom: 1px solid #3a2f1a;
+}
+#found-list li b { letter-spacing: 2px; }
+#found-list li span { color: #8fe388; font-weight: bold; }
+#found-list li.none { color: #9a8a68; font-size: 15px; border-bottom: none; }
+.panel-note { font-size: 14px; color: #9a8a68; margin: auto 0 0; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 7, 3, .82);
+}
+.overlay.hidden { display: none; }
+.card {
+  width: 620px; max-width: 92vw; max-height: 92vh; overflow: auto;
+  background: #241c10; border: 2px solid #6b5527; border-radius: 16px;
+  padding: 28px 34px; text-align: left;
+}
+.card h1 { font-size: 46px; margin: 0 0 4px; letter-spacing: 3px; text-align: center; }
+.card h1 span { color: #ffb340; }
+.card h1.win { color: #8fe388; }
+.card h1.lose { color: #ff9a8a; }
+.tagline { text-align: center; font-style: italic; color: #d8c9a3; margin: 0 0 16px; font-size: 17px; }
+.card h2 { font-size: 16px; letter-spacing: 2px; color: #ffb340; margin: 0 0 8px; }
+.card ol { margin: 0 0 14px; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.card ol li { margin-bottom: 6px; }
+.card ol li b { color: #ffd76a; }
+.goal { font-size: 17px; line-height: 1.5; background: #3a2f1a; border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+.goal b { color: #ffd76a; }
+.big {
+  display: block; width: 100%; padding: 15px; font-size: 21px; font-weight: bold;
+  color: #fff8e6; background: #b97f10; border: 2px solid #ffb340; border-radius: 10px;
+}
+.big:hover { background: #d19418; }
+.keys { text-align: center; font-size: 14px; color: #9a8a68; margin: 12px 0 0; }
+.stat-row {
+  display: flex; justify-content: space-between;
+  font-size: 19px; padding: 8px 2px; border-bottom: 1px solid #3a2f1a;
+}
+.stat-row b { color: #ffd76a; }
+#end-stats { margin-bottom: 18px; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

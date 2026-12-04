@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinspell — catch letters, spell words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="hud">
+  <div class="brand">SPIN<span>SPELL</span></div>
+  <div class="hud-mid">
+    <div class="hud-label">SCORE <b id="score">0</b> / 150</div>
+    <div class="target-bar"><div id="target-fill"></div></div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-label">TIME <b id="time">1:30</b></div>
+    <div class="hud-label">BEST <b id="best">0</b></div>
+  </div>
+</header>
+
+<main>
+  <section class="wheel-side" aria-label="Letter wheel">
+    <div id="catcher" aria-hidden="true"><span class="arrow">▼</span> CATCHER — grab the letter here</div>
+    <div id="wheel"></div>
+    <p class="wheel-note">The wheel never stops. Watch the gold letter: a word using it earns +20.</p>
+  </section>
+
+  <section class="panel" aria-label="Your word">
+    <div class="tray-head"><span>YOUR WORD</span><span id="tray-count">0/8</span></div>
+    <div id="tray"></div>
+    <div class="buttons">
+      <button id="grab-btn" type="button">GRAB <kbd>Space</kbd></button>
+      <button id="submit-btn" type="button" class="primary">SUBMIT <kbd>Enter</kbd></button>
+      <button id="undo-btn" type="button">UNDO <kbd>⌫</kbd></button>
+    </div>
+    <p id="message" class="message info">Press SPACE or GRAB when your letter is under the catcher.</p>
+    <p id="chain-hint" class="chain-hint"></p>
+    <h2>WORDS FOUND</h2>
+    <ul id="found-list"></ul>
+    <p class="panel-note">Click a tray letter to drop it. Gold letters are worth +20 when used.</p>
+  </section>
+</main>
+
+<div id="howto" class="overlay">
+  <div class="card">
+    <h1>SPIN<span>SPELL</span></h1>
+    <p class="tagline">Letters on the move. Catch them, spell them, chain them.</p>
+    <h2>HOW TO PLAY</h2>
+    <ol>
+      <li><b>The wheel spins.</b> 12 letter tiles turn under the catcher at the top.</li>
+      <li><b>Grab letters.</b> Press <kbd>Space</kbd> or GRAB when the letter you want sits under the catcher. Click a tray letter (or <kbd>⌫</kbd>) to drop it.</li>
+      <li><b>Spell a word.</b> 3 to 8 letters. Press <kbd>Enter</kbd> or SUBMIT. Real English words score: 10 points a letter, +20 for 5 letters or more.</li>
+      <li><b>Chain words.</b> A word that starts with the last letter of your previous word scores <b>×1.5</b>.</li>
+      <li><b>Gold letters.</b> A word using the gold tile earns <b>+20</b>.</li>
+    </ol>
+    <p class="goal"><b>Goal:</b> reach <b>150 points in 90 seconds</b>. The twist: the letters never sit still — timing is half the game.</p>
+    <button id="start-btn" type="button" class="primary big">START PLAYING</button>
+    <p class="keys">Keyboard: Space grab · Enter submit · Backspace undo · S start</p>
+  </div>
+</div>
+
+<div id="end" class="overlay hidden">
+  <div class="card">
+    <h1 id="end-title" class="win">YOU WIN!</h1>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button" class="primary big">PLAY AGAIN</button>
+    <p class="keys">Press S to play again</p>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
